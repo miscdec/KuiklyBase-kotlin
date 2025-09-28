@@ -171,6 +171,7 @@ interface KotlinHierarchyBuilder {
     fun withMacosX64()
     fun withMacosArm64()
     fun withLinuxArm64()
+    fun withOhosX64()
     fun withOhosArm64()
 
     @Deprecated(message = REMOVED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)

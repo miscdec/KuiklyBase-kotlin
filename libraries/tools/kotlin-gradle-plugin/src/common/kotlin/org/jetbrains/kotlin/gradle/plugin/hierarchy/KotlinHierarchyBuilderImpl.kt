@@ -277,6 +277,10 @@ private class KotlinHierarchyBuilderImpl(
     @Deprecated(REMOVED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
     override fun withLinuxMipsel32() = Unit
 
+    override fun withOhosX64() = withTargets {
+        it is KotlinNativeTarget && it.konanTarget == KonanTarget.OHOS_X64
+    }
+    
     override fun withOhosArm64() = withTargets {
         it is KotlinNativeTarget && it.konanTarget == KonanTarget.OHOS_ARM64
     }

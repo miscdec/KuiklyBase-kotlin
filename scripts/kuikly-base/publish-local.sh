@@ -78,13 +78,13 @@ function GRADLE_NATIVE() {
       "$@"
 }
 
-export JDK_18=$(/usr/libexec/java_home -v 1.8)
+# export JDK_18=$(/usr/libexec/java_home -v 1.8)
 if [ -z "$JDK_18" ]; then 
   echo "JDK 1.8 is required. Please download and set JDK_18 to the home of JDK 1.8. Exiting."
   exit 1
 fi 
 
-readHostArch
+# readHostArch
 DEPLOY_VERSION=2.0.255-SNAPSHOT
 
 [[ -e "$ROOT_DIR/local.properties" ]] && mv $ROOT_DIR/local.properties $ROOT_DIR/local.properties.bk
@@ -112,7 +112,7 @@ stepEnd
 
 stepBegin "Build OHOS target."
 ./gradlew --stop
-GRADLE_NATIVE :kotlin-native:ohos_arm64PlatformLibs
+GRADLE_NATIVE :kotlin-native:ohos_arm64PlatformLibs :kotlin-native:ohos_x64PlatformLibs
 stepEnd
 
 stepBegin "Build Other targets and bundle Kotlin Native compiler."

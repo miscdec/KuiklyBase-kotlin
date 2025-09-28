@@ -154,6 +154,23 @@ interface KotlinTargetContainerWithPresetFunctions : KotlinTargetsContainerWithP
     fun androidNativeArm64(name: String, configure: Action<KotlinNativeTarget>) = androidNativeArm64(name) { configure.execute(this) }
     fun androidNativeArm64(configure: Action<KotlinNativeTarget>) = androidNativeArm64 { configure.execute(this) }
 
+    fun ohosX64(
+        name: String = "ohosX64",
+        configure: KotlinNativeTarget.() -> Unit = { }
+    ): KotlinNativeTarget =
+        configureOrCreate(
+            name,
+            @Suppress("DEPRECATION")
+            presets.getByName("ohosX64") as KotlinNativeTargetPreset,
+            configure
+        )
+    
+    fun ohosX64() = ohosX64("ohosX64") { }
+
+    fun ohosX64(name: String) = ohosX64(name) { }
+
+    fun ohosX64(name: String, configure: Action<KotlinNativeTarget>) = ohosX64(name) { configure.execute(this) }
+
     fun ohosArm64(
         name: String = "ohosArm64",
         configure: KotlinNativeTarget.() -> Unit = { }

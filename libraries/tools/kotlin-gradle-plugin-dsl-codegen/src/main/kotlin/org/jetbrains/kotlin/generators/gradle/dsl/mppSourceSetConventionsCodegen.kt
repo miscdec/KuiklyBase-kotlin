@@ -88,7 +88,7 @@ private val commonSourceSetConventions = listOf(
     CommonSourceSetConvention("linux", "all declared Linux targets", "linuxX64", "linuxArm64"),
     CommonSourceSetConvention("mingw", "all declared Mingw targets", "mingwX64", "mingwX86"),
     CommonSourceSetConvention("androidNative", "all declared Android Native targets", "androidNativeX64", "androidNativeArm64"),
-    CommonSourceSetConvention("ohos", "all declared harmonyOS targets", "ohosArm64"),
+    CommonSourceSetConvention("ohos", "all declared harmonyOS targets", "ohosX64", "ohosArm64"),
 )
 
 private val nonNativeSourceSetConventions = listOf(

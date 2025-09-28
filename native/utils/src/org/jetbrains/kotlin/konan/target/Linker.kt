@@ -201,7 +201,15 @@ class OhosLinker(targetProperties: OhosConfigurables) : LinkerFlags(targetProper
 
         val dynamic = kind == LinkerOutputKind.DYNAMIC_LIBRARY
         val targetToolchain = absoluteTargetToolchain
+
         val crtPrefix = "$absoluteTargetSysRoot/$crtFilesLocation"
+        // Get architecture-specific library paths
+        // val clangTarget = targetTriple.withoutVendor()
+        val archLibDir = when (target) {
+            KonanTarget.OHOS_X64 -> "x86_64-linux-ohos"
+            KonanTarget.OHOS_ARM64 -> "aarch64-linux-ohos"
+            else -> error("Unsupported OHOS target: $target")
+        }
         // TODO: Can we extract more to the konan.configurables?
         return listOf(Command(absoluteLinker).apply {
             +"--sysroot=${absoluteTargetSysRoot}"
@@ -219,8 +227,8 @@ class OhosLinker(targetProperties: OhosConfigurables) : LinkerFlags(targetProper
             +"$crtPrefix/crti.o"
             +"$crtPrefix/crtn.o"
             +"--hash-style=gnu"
-            +"-L${targetToolchain}/lib/aarch64-linux-ohos"
-            +"-L${targetToolchain}/lib/aarch64-linux-ohos/c++"
+            +"-L${targetToolchain}/lib/$archLibDir"
+            +"-L${targetToolchain}/lib/$archLibDir/c++"
             +specificLibs
             if (optimize) +linkerOptimizationFlags
             if (!debug) +linkerNoDebugFlags

@@ -62,6 +62,7 @@ open class HostManager() {
         ANDROID_X64,
         ANDROID_ARM32,
         ANDROID_ARM64,
+        OHOS_X64,
         OHOS_ARM64
     )
 
@@ -100,10 +101,10 @@ open class HostManager() {
     )
 
     val enabledMinimalByHost: Map<KonanTarget, Set<KonanTarget>> = mapOf(
-        MACOS_X64 to minimalAppleTargets + OHOS_ARM64,
-        MACOS_ARM64 to minimalAppleTargets + OHOS_ARM64,
-        LINUX_X64 to setOf(LINUX_X64, OHOS_ARM64),
-        MINGW_X64 to setOf(MINGW_X64, OHOS_ARM64),
+        MACOS_X64 to minimalAppleTargets + OHOS_ARM64 + OHOS_X64,
+        MACOS_ARM64 to minimalAppleTargets + OHOS_ARM64, //TODO: ?? does it support x86_64?
+        LINUX_X64 to setOf(LINUX_X64, OHOS_ARM64, OHOS_X64),
+        MINGW_X64 to setOf(MINGW_X64, OHOS_ARM64, OHOS_X64),
     )
 
     val enabled: List<KonanTarget>

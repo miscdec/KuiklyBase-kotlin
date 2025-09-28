@@ -139,7 +139,7 @@ abstract class ExecClang @Inject constructor(
             environment["PATH"] = fileOperations.configurableFiles(hostPlatform.clang.clangPaths).asPath +
                     File.pathSeparator + environment["PATH"]
             args = args + defaultArgs
-            if (target == KonanTarget.OHOS_ARM64) {
+            if (target == KonanTarget.OHOS_ARM64 || target == KonanTarget.OHOS_X64)  {
                 args = args.filter { it != "-Werror" }
             }
             println("${executable} ${args.joinToString(separator = " ")})")
